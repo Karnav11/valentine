@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff77a9, #ffb3d9);
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    .container {
+      position: relative;
+      text-align: center;
+      background: #fff0f6;
+      padding: 50px 70px;
+      border-radius: 25px;
+      box-shadow: 0 15px 30px rgba(255, 0, 100, 0.3);
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff2f92;
+      font-size: 36px;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 110px;
+    }
+
+    button {
+      padding: 14px 32px;
+      font-size: 20px;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    #yesBtn {
+      background: #ff2f92;
+      color: white;
+      margin-right: 20px;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+      background: #ff5bb0;
+    }
+
+    #noBtn {
+  position: fixed; /* was absolute */
+  background: #ff9aa2;
+  color: #7a0019;
+  font-weight: bold;
+  animation: shake 0.3s infinite;
+  z-index: 9999; /* stay above everything */
+}
+
+
+    @keyframes shake {
+      0% { transform: translate(0); }
+      25% { transform: translate(-2px, 2px); }
+      50% { transform: translate(2px, -2px); }
+      75% { transform: translate(-2px, -2px); }
+      100% { transform: translate(0); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: rgba(255, 47, 146, 0.7);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Will you be my Valentine? Piplup? 💖</h1>
+    <div class="buttons">
+      <button id="yesBtn" onclick="alert('YAY!! 💕💘🥰')">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const buttons = document.querySelector(".buttons");
+
+  let anger = 0;
+  const angryTexts = [
+    "NO",
+    "HEY!",
+    "STOP IT",
+    "I SAID NO",
+    "😡 NO MEANS NO",
+    "PLEASEEE 😭 "
+  ];
+
+  noBtn.addEventListener("mouseover", () => {
+    anger++;
+
+    // Grow bigger
+    const scale = 1 + anger * 0.15;
+    noBtn.style.transform = `scale(${scale})`;
+
+    // Angrier color
+    const redness = Math.min(255, 150 + anger * 20);
+    noBtn.style.background = `rgb(${redness}, 60, 80)`;
+    noBtn.style.color = "white";
+
+    // Change text
+    noBtn.textContent =
+      angryTexts[Math.min(anger, angryTexts.length - 1)];
+
+    // Move anywhere on the screen
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+    
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+      heart.style.fontSize = 16 + Math.random() * 24 + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+
+	noBtn.style.left = "50%";
+  noBtn.style.top = "60%";
+  </script>
+
+</body>
+</html>
